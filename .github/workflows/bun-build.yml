@@ -1,8 +1,8 @@
-name: Build Webpack Yarn H5
+name: Build Bun H5
 
 on:
   push:
-    branches: ['main']
+    branches: ['bun-esbuild']
 
 permissions:
   contents: read
@@ -14,19 +14,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: corepack enable
-      - run: yarn install --frozen-lockfile
-      - run: yarn build
-      - name: Check H5 export
+      - uses: oven-sh/setup-bun@v2
+      - run: bun run build
+      - name: Check Bun H5 export
         run: |
           unsafe_entry=$(find -P dist \( -type l -o -name '.*' \) -print -quit)
           test -z "$unsafe_entry"
           test -s dist/index.html
       - uses: actions/upload-artifact@v7
         with:
-          name: webpack-dist
+          name: bun-dist
           path: dist/
           if-no-files-found: error
