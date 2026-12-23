@@ -1,6 +1,4 @@
-# taptap-demo-web-stacks
+# nextjs-export 分支
 
-TapTap 开发者中心「GitHub 仓库关联」多前端构建栈联调仓库（公开仓库）：
-- `main`：**Yarn + Webpack 5**（`webpack-dist` 产物，含 `.js.map` sourcemap）
-- `nextjs-export`：**Next.js `output: 'export'`**（导出到 `out/`，清理 `_not-found/index.html` 防止多 `index.html` 冲突，验证 `_next/` 放行）
-- `bun-esbuild`：**Bun + 内置 bundler**（`bun-dist` 产物）
+Next.js `output: 'export'` 静态导出到 `out/`（含 `_next/static/` 静态资源）。
+构建脚本会自动清理额外 `404/index.html` / `_not-found/index.html`，确保 `out/` 内仅有唯一顶层 `index.html`。

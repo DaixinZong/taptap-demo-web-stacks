@@ -1,13 +1,13 @@
 {
-  "name": "taptap-demo-webpack-yarn",
+  "name": "taptap-demo-nextjs-export",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "webpack --mode production"
+    "build": "next build && rm -rf out/404 out/_not-found"
   },
-  "devDependencies": {
-    "html-webpack-plugin": "^5.6.3",
-    "webpack": "^5.98.0",
-    "webpack-cli": "^6.0.1"
+  "dependencies": {
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

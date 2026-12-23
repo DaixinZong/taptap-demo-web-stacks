@@ -1,8 +1,8 @@
-name: Build Webpack Yarn H5
+name: Build Nextjs Static Export
 
 on:
   push:
-    branches: ['main']
+    branches: ['nextjs-export']
 
 permissions:
   contents: read
@@ -17,16 +17,16 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: corepack enable
-      - run: yarn install --frozen-lockfile
-      - run: yarn build
-      - name: Check H5 export
+      - run: npm ci
+      - run: npm run build
+      - name: Check Next.js out export
         run: |
-          unsafe_entry=$(find -P dist \( -type l -o -name '.*' \) -print -quit)
+          unsafe_entry=$(find -P out \( -type l -o -name '.*' \) -print -quit)
           test -z "$unsafe_entry"
-          test -s dist/index.html
+          test -s out/index.html
+          test "$(find -P out -name 'index.html' | wc -l)" -eq 1
       - uses: actions/upload-artifact@v7
         with:
-          name: webpack-dist
-          path: dist/
+          name: nextjs-out
+          path: out/
           if-no-files-found: error
